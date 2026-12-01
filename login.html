@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Client Login - Maxificient Inc.</title>
+    <meta
+      name="description"
+      content="Client login portal for Maxificient Inc. - AI Talent & Advisory services."
+    />
+    <link rel="canonical" href="https://www.maxificient.com/login" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Client Login - Maxificient Inc." />
+    <meta
+      property="og:description"
+      content="Secure client login portal for Maxificient Inc. AI services."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.maxificient.com/login" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Maxificient Inc.",
+        "url": "https://www.maxificient.com/",
+        "logo": "https://www.maxificient.com/Logo%20Purple.png"
+      }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/png" />
+
+    <!-- Login Stylesheet -->
+    <link rel="stylesheet" href="login.css" />
+
+    <!-- Brand colors fallback -->
+    <style>
+      :root {
+        --brand-gradient-start: #6c63ff;
+        --brand-gradient-end: #b569ff;
+      }
+    </style>
+  </head>
+
+  <!-- 
+  MAXIFICIENT INC. - LOGIN PAGE
+  
+  EASY TEXT EDITING GUIDE:
+  
+  LOGIN FORM:
+  - Page title: "Client Login" at the top of the page
+  - Form labels: "Username" and "Password" 
+  - Input placeholders: "Enter Your Username" and "Enter Your Password"
+  - Button text: "Login"
+  
+  NOTE: This is a demo login page that shows "Login incorrect" for any input.
+      No actual login functionality is implemented.
+-->
+  <body class="login-page">
+    <!-- Login Header -->
+    <header class="login-header">
+      <div class="login-header-inner">
+        <div class="login-header-left">
+          <div class="login-brand-link">
+            <img
+              src="Logo Purple.png"
+              alt="Maxificient Inc."
+              class="login-logo-image"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Login Main Content -->
+    <main class="login-main">
+      <div class="login-container">
+        <div class="login-card">
+          <h1 class="login-title">Client Login</h1>
+
+          <form class="login-form" id="loginForm">
+            <div class="form-group">
+              <label for="username" class="form-label">Username</label>
+              <input
+                type="text"
+                id="username"
+                class="form-input"
+                placeholder="Enter Your Username"
+                aria-describedby="username-help"
+              />
+              <div id="username-help" class="visually-hidden">
+                Enter your registered username
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                class="form-input"
+                placeholder="Enter Your Password"
+                aria-describedby="password-help"
+              />
+              <div id="password-help" class="visually-hidden">
+                Enter your password
+              </div>
+            </div>
+
+            <button type="submit" class="login-submit-button" id="loginButton">
+              Login
+            </button>
+
+            <div id="error-message" class="error-message" style="display: none">
+              Login incorrect
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Login Footer -->
+    <footer class="login-footer">
+      <div class="login-footer-inner">
+        <p class="login-footer-text">
+          © <span id="login-footer-year"></span> Maxificient Inc. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Login page JavaScript -->
+    <script>
+      // Update copyright year automatically
+      document.getElementById("login-footer-year").textContent =
+        new Date().getFullYear();
+
+      // Handle login form submission - show error message for any input
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          showErrorMessage();
+        });
+
+      // Alternative click handler for login button
+      document
+        .getElementById("loginButton")
+        .addEventListener("click", function (event) {
+          event.preventDefault();
+          showErrorMessage();
+        });
+
+      function showErrorMessage() {
+        const errorElement = document.getElementById("error-message");
+
+        if (errorElement.style.display !== "block") {
+          errorElement.style.display = "block";
+
+          errorElement.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+          });
+        }
+      }
+    </script>
+  </body>
+</html>
